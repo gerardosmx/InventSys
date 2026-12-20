@@ -13,6 +13,11 @@ namespace InventSys.AccesoDatos.Data
         }
 
         public DbSet<MdAlmacen> KAlmacenes { get; set; }
+        public DbSet<MdCategorias> KCatego { get; set; }
+
+        public DbSet<MdMarcas> KMarcas { get; set; }
+        public DbSet<MdProducto> KProductos { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

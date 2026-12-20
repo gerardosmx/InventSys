@@ -12,10 +12,12 @@ namespace InventSys.AccesoDatos.Repositorio
     {
         private readonly ApplicationDbContext _db;
         public IAlmacen Almacen { get; private set; }
+        public ICategorias Categorias { get; private set; }
         public RUnidadTrabajo(ApplicationDbContext db)
         {
             _db = db;
             Almacen = new RAlmacen(_db);
+            Categorias = new RCategorias(_db);
         }
 
         public void Dispose()

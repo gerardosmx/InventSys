@@ -9,6 +9,7 @@ namespace InventSys.AccesoDatos.Repositorio.IRepositorio
     public interface IUnidadTrabajo: IDisposable
     {
         IAlmacen Almacen { get; }
+        ICategorias Categorias { get; }
         Task Guardar();
     }
 }

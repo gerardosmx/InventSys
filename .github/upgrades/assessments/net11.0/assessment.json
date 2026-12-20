@@ -1,0 +1,985 @@
+{
+  "settings": {
+    "components": {
+      "code": true,
+      "binaries": false
+    },
+    "targetId": "net11.0",
+    "targetDisplayName": ".NETCoreApp,Version=v11.0"
+  },
+  "analysisStartTime": "2026-12-20T21:42:44.0462335Z",
+  "analysisEndTime": "2026-12-20T21:42:45.512236Z",
+  "privacyModeHelpUrl": "https://go.microsoft.com/fwlink/?linkid=2270980",
+  "stats": {
+    "summary": {
+      "projects": 4,
+      "issues": 6,
+      "incidents": 31,
+      "effort": 31
+    },
+    "charts": {
+      "severity": {
+        "Mandatory": 4,
+        "Optional": 3,
+        "Potential": 24,
+        "Information": 0
+      },
+      "category": {
+        "Project": 4,
+        "NuGet": 13,
+        "Api": 14
+      }
+    }
+  },
+  "projects": [
+    {
+      "path": "InventSys.AccesoDatos\\InventSys.AccesoDatos.csproj",
+      "startingProject": true,
+      "issues": 4,
+      "storyPoints": 8,
+      "properties": {
+        "appName": "InventSys.AccesoDatos",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net10.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 21,
+        "numberOfCodeFiles": 21,
+        "linesTotal": 1980,
+        "linesOfCode": 1980,
+        "totalApiScanned": 3006,
+        "minLinesOfCodeToChange": 3,
+        "maxLinesOfCodeToChange": 3
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "3fd7cf82-a7fc-4d7b-96df-a60a7142231d",
+          "ruleId": "NuGet.0002",
+          "projectPath": "InventSys.AccesoDatos\\InventSys.AccesoDatos.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Identity.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Identity.EntityFrameworkCore 11.0.1",
+              "protected": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Identity.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Identity.EntityFrameworkCore 11.0.1"
+            },
+            "kind": "File",
+            "path": "InventSys.AccesoDatos\\InventSys.AccesoDatos.csproj",
+            "snippet": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Identity.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Identity.EntityFrameworkCore 11.0.1",
+            "protectedSnippet": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Identity.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Identity.EntityFrameworkCore 11.0.1",
+            "label": "Microsoft.AspNetCore.Identity.EntityFrameworkCore 10.0.0",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "PackageVersion": "10.0.0",
+              "PackageNewVersion": "11.0.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "e53b0461-635e-4114-b271-1f661c6f4813",
+          "ruleId": "NuGet.0002",
+          "projectPath": "InventSys.AccesoDatos\\InventSys.AccesoDatos.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Relational, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.EntityFrameworkCore.Relational, and replace with new package Microsoft.EntityFrameworkCore.Relational 11.0.1",
+              "protected": "Microsoft.EntityFrameworkCore.Relational, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.EntityFrameworkCore.Relational, and replace with new package Microsoft.EntityFrameworkCore.Relational 11.0.1"
+            },
+            "kind": "File",
+            "path": "InventSys.AccesoDatos\\InventSys.AccesoDatos.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Relational, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.EntityFrameworkCore.Relational, and replace with new package Microsoft.EntityFrameworkCore.Relational 11.0.1",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Relational, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.EntityFrameworkCore.Relational, and replace with new package Microsoft.EntityFrameworkCore.Relational 11.0.1",
+            "label": "Microsoft.EntityFrameworkCore.Relational 10.0.0",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Relational",
+              "PackageVersion": "10.0.0",
+              "PackageNewVersion": "11.0.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "b509f555-9033-48f0-a378-857a0464d296",
+          "ruleId": "NuGet.0002",
+          "projectPath": "InventSys.AccesoDatos\\InventSys.AccesoDatos.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.SqlServer, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 11.0.1",
+              "protected": "Microsoft.EntityFrameworkCore.SqlServer, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 11.0.1"
+            },
+            "kind": "File",
+            "path": "InventSys.AccesoDatos\\InventSys.AccesoDatos.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.SqlServer, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 11.0.1",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.SqlServer, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 11.0.1",
+            "label": "Microsoft.EntityFrameworkCore.SqlServer 10.0.0",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.SqlServer",
+              "PackageVersion": "10.0.0",
+              "PackageNewVersion": "11.0.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "04b11b14-fff3-4d47-9617-c0ff9ff76056",
+          "ruleId": "NuGet.0004",
+          "projectPath": "InventSys.AccesoDatos\\InventSys.AccesoDatos.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nMicrosoft.AspNetCore.Identity.EntityFrameworkCore, 11.0.1",
+              "protected": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nMicrosoft.AspNetCore.Identity.EntityFrameworkCore, 11.0.1"
+            },
+            "kind": "File",
+            "path": "InventSys.AccesoDatos\\InventSys.AccesoDatos.csproj",
+            "snippet": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nMicrosoft.AspNetCore.Identity.EntityFrameworkCore, 11.0.1",
+            "protectedSnippet": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nMicrosoft.AspNetCore.Identity.EntityFrameworkCore, 11.0.1",
+            "label": "Microsoft.AspNetCore.Identity.EntityFrameworkCore 10.0.0",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "PackageVersion": "10.0.0",
+              "PackageNewVersion": "11.0.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "57ca8eba-e922-45e7-9303-0f3c64b562ed",
+          "ruleId": "Project.0002",
+          "projectPath": "InventSys.AccesoDatos\\InventSys.AccesoDatos.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Marco de destino actual: net10.0\nMarco de destino recomendado: net11.0",
+              "protected": "Marco de destino actual: net10.0\nMarco de destino recomendado: net11.0"
+            },
+            "kind": "File",
+            "path": "InventSys.AccesoDatos\\InventSys.AccesoDatos.csproj",
+            "snippet": "Marco de destino actual: net10.0\nMarco de destino recomendado: net11.0",
+            "protectedSnippet": "Marco de destino actual: net10.0\nMarco de destino recomendado: net11.0",
+            "properties": {
+              "CurrentTargetFramework": "net10.0",
+              "RecommendedTargetFramework": "net11.0"
+            }
+          }
+        },
+        {
+          "incidentId": "920baa47-31c4-4e2b-a03e-7f281f36a005",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6. Add package reference to Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6",
+          "projectPath": "InventSys.AccesoDatos\\InventSys.AccesoDatos.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": ": base(options)",
+              "protected": "M:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions)"
+            },
+            "kind": "File",
+            "path": "InventSys.AccesoDatos\\Data\\ApplicationDbContext.cs",
+            "snippet": ": base(options)",
+            "protectedSnippet": "M:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions)",
+            "label": "M:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions)",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "959"
+            },
+            "line": 10,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "e4011e06-1c50-45b1-a218-649946781aef",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6. Add package reference to Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6",
+          "projectPath": "InventSys.AccesoDatos\\InventSys.AccesoDatos.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": ": base(options)",
+              "protected": "M:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions)"
+            },
+            "kind": "File",
+            "path": "InventSys.AccesoDatos\\Data\\ApplicationDbContext.cs",
+            "snippet": ": base(options)",
+            "protectedSnippet": "M:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions)",
+            "label": "M:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions)",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "959"
+            },
+            "line": 10,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "f8050f79-049a-4306-b79e-9f84cd475a4d",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6. Add package reference to Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6",
+          "projectPath": "InventSys.AccesoDatos\\InventSys.AccesoDatos.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "IdentityDbContext",
+              "protected": "T:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext"
+            },
+            "kind": "File",
+            "path": "InventSys.AccesoDatos\\Data\\ApplicationDbContext.cs",
+            "snippet": "IdentityDbContext",
+            "protectedSnippet": "T:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext",
+            "label": "T:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "959"
+            },
+            "line": 7,
+            "column": 40
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "InventSys\\InventSys.csproj",
+      "startingProject": true,
+      "issues": 6,
+      "storyPoints": 21,
+      "properties": {
+        "appName": "InventSys",
+        "projectKind": "AspNetCore",
+        "frameworks": [
+          "net10.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 31,
+        "numberOfCodeFiles": 24,
+        "linesTotal": 958,
+        "linesOfCode": 744,
+        "totalApiScanned": 5568,
+        "minLinesOfCodeToChange": 11,
+        "maxLinesOfCodeToChange": 11
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "b1461487-c425-46ba-a8ca-bbb4e37f3a79",
+          "ruleId": "NuGet.0002",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore 11.0.1",
+              "protected": "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore 11.0.1"
+            },
+            "kind": "File",
+            "path": "InventSys\\InventSys.csproj",
+            "snippet": "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore 11.0.1",
+            "protectedSnippet": "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore 11.0.1",
+            "label": "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore 10.0.0",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore",
+              "PackageVersion": "10.0.0",
+              "PackageNewVersion": "11.0.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "5eaa6133-dbe7-4aab-b702-3c67d8f0880f",
+          "ruleId": "NuGet.0002",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Identity.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Identity.EntityFrameworkCore 11.0.1",
+              "protected": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Identity.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Identity.EntityFrameworkCore 11.0.1"
+            },
+            "kind": "File",
+            "path": "InventSys\\InventSys.csproj",
+            "snippet": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Identity.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Identity.EntityFrameworkCore 11.0.1",
+            "protectedSnippet": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Identity.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Identity.EntityFrameworkCore 11.0.1",
+            "label": "Microsoft.AspNetCore.Identity.EntityFrameworkCore 10.0.0",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "PackageVersion": "10.0.0",
+              "PackageNewVersion": "11.0.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "7b933357-e0fc-4f57-95db-3ee71579047a",
+          "ruleId": "NuGet.0002",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Identity.UI, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Identity.UI, and replace with new package Microsoft.AspNetCore.Identity.UI 11.0.1",
+              "protected": "Microsoft.AspNetCore.Identity.UI, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Identity.UI, and replace with new package Microsoft.AspNetCore.Identity.UI 11.0.1"
+            },
+            "kind": "File",
+            "path": "InventSys\\InventSys.csproj",
+            "snippet": "Microsoft.AspNetCore.Identity.UI, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Identity.UI, and replace with new package Microsoft.AspNetCore.Identity.UI 11.0.1",
+            "protectedSnippet": "Microsoft.AspNetCore.Identity.UI, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Identity.UI, and replace with new package Microsoft.AspNetCore.Identity.UI 11.0.1",
+            "label": "Microsoft.AspNetCore.Identity.UI 10.0.0",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.UI",
+              "PackageVersion": "10.0.0",
+              "PackageNewVersion": "11.0.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "8586f077-5d63-45d3-8bce-295a8573cd8d",
+          "ruleId": "NuGet.0002",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, and replace with new package Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation 11.0.1",
+              "protected": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, and replace with new package Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation 11.0.1"
+            },
+            "kind": "File",
+            "path": "InventSys\\InventSys.csproj",
+            "snippet": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, and replace with new package Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation 11.0.1",
+            "protectedSnippet": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, and replace with new package Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation 11.0.1",
+            "label": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation 10.0.0",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation",
+              "PackageVersion": "10.0.0",
+              "PackageNewVersion": "11.0.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "ffb6d1f5-ec18-4d04-9dcb-fa6fb9301321",
+          "ruleId": "NuGet.0002",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.SqlServer, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 11.0.1",
+              "protected": "Microsoft.EntityFrameworkCore.SqlServer, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 11.0.1"
+            },
+            "kind": "File",
+            "path": "InventSys\\InventSys.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.SqlServer, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 11.0.1",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.SqlServer, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 11.0.1",
+            "label": "Microsoft.EntityFrameworkCore.SqlServer 10.0.0",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.SqlServer",
+              "PackageVersion": "10.0.0",
+              "PackageNewVersion": "11.0.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "8da82eef-e56c-4175-81e9-e8d2ddc84d3a",
+          "ruleId": "NuGet.0002",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Tools, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 11.0.1",
+              "protected": "Microsoft.EntityFrameworkCore.Tools, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 11.0.1"
+            },
+            "kind": "File",
+            "path": "InventSys\\InventSys.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Tools, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 11.0.1",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Tools, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 11.0.1",
+            "label": "Microsoft.EntityFrameworkCore.Tools 10.0.0",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Tools",
+              "PackageVersion": "10.0.0",
+              "PackageNewVersion": "11.0.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "f433f0d4-94a4-437c-8f2a-1369f796ce3a",
+          "ruleId": "NuGet.0002",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.VisualStudio.Web.CodeGeneration.Design, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.VisualStudio.Web.CodeGeneration.Design, and replace with new package Microsoft.VisualStudio.Web.CodeGeneration.Design 11.0.0-preview.1.26230.3",
+              "protected": "Microsoft.VisualStudio.Web.CodeGeneration.Design, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.VisualStudio.Web.CodeGeneration.Design, and replace with new package Microsoft.VisualStudio.Web.CodeGeneration.Design 11.0.0-preview.1.26230.3"
+            },
+            "kind": "File",
+            "path": "InventSys\\InventSys.csproj",
+            "snippet": "Microsoft.VisualStudio.Web.CodeGeneration.Design, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.VisualStudio.Web.CodeGeneration.Design, and replace with new package Microsoft.VisualStudio.Web.CodeGeneration.Design 11.0.0-preview.1.26230.3",
+            "protectedSnippet": "Microsoft.VisualStudio.Web.CodeGeneration.Design, 10.0.0\n\nRecomendaci\u00F3n:\n\nRemove Microsoft.VisualStudio.Web.CodeGeneration.Design, and replace with new package Microsoft.VisualStudio.Web.CodeGeneration.Design 11.0.0-preview.1.26230.3",
+            "label": "Microsoft.VisualStudio.Web.CodeGeneration.Design 10.0.0",
+            "properties": {
+              "PackageId": "Microsoft.VisualStudio.Web.CodeGeneration.Design",
+              "PackageVersion": "10.0.0",
+              "PackageNewVersion": "11.0.0-preview.1.26230.3",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "d5c6cca2-4499-4338-b81a-315ae03f2a6b",
+          "ruleId": "NuGet.0004",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nMicrosoft.AspNetCore.Identity.EntityFrameworkCore, 11.0.1",
+              "protected": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nMicrosoft.AspNetCore.Identity.EntityFrameworkCore, 11.0.1"
+            },
+            "kind": "File",
+            "path": "InventSys\\InventSys.csproj",
+            "snippet": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nMicrosoft.AspNetCore.Identity.EntityFrameworkCore, 11.0.1",
+            "protectedSnippet": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 10.0.0\n\nRecomendaci\u00F3n:\n\nMicrosoft.AspNetCore.Identity.EntityFrameworkCore, 11.0.1",
+            "label": "Microsoft.AspNetCore.Identity.EntityFrameworkCore 10.0.0",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "PackageVersion": "10.0.0",
+              "PackageNewVersion": "11.0.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "07318be7-b6c9-4597-82de-2952afeb31f7",
+          "ruleId": "NuGet.0005",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, 10.0.0\n\nRecomendaci\u00F3n:\n\nThis package is now deprecated - see https://learn.microsoft.com/en-us/aspnet/core/breaking-changes/10/razor-runtime-compilation-obsolete for more details\nRemove Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, and replace with new package Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, 11.0.1",
+              "protected": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, 10.0.0\n\nRecomendaci\u00F3n:\n\nThis package is now deprecated - see https://learn.microsoft.com/en-us/aspnet/core/breaking-changes/10/razor-runtime-compilation-obsolete for more details\nRemove Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, and replace with new package Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, 11.0.1"
+            },
+            "kind": "File",
+            "path": "InventSys\\InventSys.csproj",
+            "snippet": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, 10.0.0\n\nRecomendaci\u00F3n:\n\nThis package is now deprecated - see https://learn.microsoft.com/en-us/aspnet/core/breaking-changes/10/razor-runtime-compilation-obsolete for more details\nRemove Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, and replace with new package Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, 11.0.1",
+            "protectedSnippet": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, 10.0.0\n\nRecomendaci\u00F3n:\n\nThis package is now deprecated - see https://learn.microsoft.com/en-us/aspnet/core/breaking-changes/10/razor-runtime-compilation-obsolete for more details\nRemove Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, and replace with new package Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation, 11.0.1",
+            "label": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation 10.0.0",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation",
+              "PackageVersion": "10.0.0",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "a7408f91-b615-4bf0-9d40-a1b4052560c3",
+          "ruleId": "Project.0002",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Marco de destino actual: net10.0\nMarco de destino recomendado: net11.0",
+              "protected": "Marco de destino actual: net10.0\nMarco de destino recomendado: net11.0"
+            },
+            "kind": "File",
+            "path": "InventSys\\InventSys.csproj",
+            "snippet": "Marco de destino actual: net10.0\nMarco de destino recomendado: net11.0",
+            "protectedSnippet": "Marco de destino actual: net10.0\nMarco de destino recomendado: net11.0",
+            "properties": {
+              "CurrentTargetFramework": "net10.0",
+              "RecommendedTargetFramework": "net11.0"
+            }
+          }
+        },
+        {
+          "incidentId": "ecfc4751-c138-4af1-baaa-e60d16e84f87",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: Exception diagnostics are suppressed when IExceptionHandler.TryHandleAsync returns true ",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "app.UseExceptionHandler(\u0022/Home/Error\u0022);",
+              "protected": "M:Microsoft.AspNetCore.Builder.ExceptionHandlerExtensions.UseExceptionHandler(Microsoft.AspNetCore.Builder.IApplicationBuilder,System.String)"
+            },
+            "kind": "File",
+            "path": "InventSys\\Program.cs",
+            "snippet": "app.UseExceptionHandler(\u0022/Home/Error\u0022);",
+            "protectedSnippet": "M:Microsoft.AspNetCore.Builder.ExceptionHandlerExtensions.UseExceptionHandler(Microsoft.AspNetCore.Builder.IApplicationBuilder,System.String)",
+            "label": "M:Microsoft.AspNetCore.Builder.ExceptionHandlerExtensions.UseExceptionHandler(Microsoft.AspNetCore.Builder.IApplicationBuilder,System.String)",
+            "properties": {
+              "CharCount": "1574"
+            },
+            "links": [
+              {
+                "title": "Documentaci\u00F3n de la API",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/aspnet-core/10/exception-handler-diagnostics-suppressed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 28,
+            "column": 4
+          }
+        },
+        {
+          "incidentId": "7e4370a0-ad16-457b-b379-2f4fe6a490e8",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore, 8.0.6. Add package reference to Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore, 8.0.6",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "app.UseMigrationsEndPoint();",
+              "protected": "T:Microsoft.AspNetCore.Builder.MigrationsEndPointExtensions"
+            },
+            "kind": "File",
+            "path": "InventSys\\Program.cs",
+            "snippet": "app.UseMigrationsEndPoint();",
+            "protectedSnippet": "T:Microsoft.AspNetCore.Builder.MigrationsEndPointExtensions",
+            "label": "T:Microsoft.AspNetCore.Builder.MigrationsEndPointExtensions",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "1574"
+            },
+            "line": 24,
+            "column": 4
+          }
+        },
+        {
+          "incidentId": "320e63d9-88f3-47a5-9170-65f8346e26a2",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore, 8.0.6. Add package reference to Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore, 8.0.6",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "app.UseMigrationsEndPoint();",
+              "protected": "M:Microsoft.AspNetCore.Builder.MigrationsEndPointExtensions.UseMigrationsEndPoint(Microsoft.AspNetCore.Builder.IApplicationBuilder)"
+            },
+            "kind": "File",
+            "path": "InventSys\\Program.cs",
+            "snippet": "app.UseMigrationsEndPoint();",
+            "protectedSnippet": "M:Microsoft.AspNetCore.Builder.MigrationsEndPointExtensions.UseMigrationsEndPoint(Microsoft.AspNetCore.Builder.IApplicationBuilder)",
+            "label": "M:Microsoft.AspNetCore.Builder.MigrationsEndPointExtensions.UseMigrationsEndPoint(Microsoft.AspNetCore.Builder.IApplicationBuilder)",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "1574"
+            },
+            "line": 24,
+            "column": 4
+          }
+        },
+        {
+          "incidentId": "cda84274-4c59-4d07-825a-6504e855d6e9",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: Razor run-time compilation is obsolete ",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddControllersWithViews().AddRazorRuntimeCompilation();",
+              "protected": "M:Microsoft.Extensions.DependencyInjection.RazorRuntimeCompilationMvcBuilderExtensions.AddRazorRuntimeCompilation(Microsoft.Extensions.DependencyInjection.IMvcBuilder)"
+            },
+            "kind": "File",
+            "path": "InventSys\\Program.cs",
+            "snippet": "builder.Services.AddControllersWithViews().AddRazorRuntimeCompilation();",
+            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.RazorRuntimeCompilationMvcBuilderExtensions.AddRazorRuntimeCompilation(Microsoft.Extensions.DependencyInjection.IMvcBuilder)",
+            "label": "M:Microsoft.Extensions.DependencyInjection.RazorRuntimeCompilationMvcBuilderExtensions.AddRazorRuntimeCompilation(Microsoft.Extensions.DependencyInjection.IMvcBuilder)",
+            "properties": {
+              "CharCount": "1574"
+            },
+            "links": [
+              {
+                "title": "Documentaci\u00F3n de la API",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/aspnet-core/10/razor-runtime-compilation-obsolete.md",
+                "isCustom": false
+              }
+            ],
+            "line": 16,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "5886d098-fa4f-4cf4-b29d-b806daa3a854",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: Passkey sign-in enforces email/phone confirmation and lockout ",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = true)\r\n    .AddEntityFrameworkStores\u003CApplicationDbContext\u003E();",
+              "protected": "P:Microsoft.AspNetCore.Identity.SignInOptions.RequireConfirmedAccount"
+            },
+            "kind": "File",
+            "path": "InventSys\\Program.cs",
+            "snippet": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = true)\r\n    .AddEntityFrameworkStores\u003CApplicationDbContext\u003E();",
+            "protectedSnippet": "P:Microsoft.AspNetCore.Identity.SignInOptions.RequireConfirmedAccount",
+            "label": "P:Microsoft.AspNetCore.Identity.SignInOptions.RequireConfirmedAccount",
+            "properties": {
+              "CharCount": "1574"
+            },
+            "links": [
+              {
+                "title": "Documentaci\u00F3n de la API",
+                "url": "https://github.com/dotnet/AspNetCore.Docs/blob/main/aspnetcore/breaking-changes/11/passkey-signin-enforces-confirmation-lockout.md",
+                "isCustom": false
+              }
+            ],
+            "line": 14,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "6c8cdb56-5396-42c6-b66a-bfd0451cf798",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Identity.UI, 8.0.6. Add package reference to Microsoft.AspNetCore.Identity.UI, 8.0.6",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = true)\r\n    .AddEntityFrameworkStores\u003CApplicationDbContext\u003E();",
+              "protected": "T:Microsoft.Extensions.DependencyInjection.IdentityServiceCollectionUIExtensions"
+            },
+            "kind": "File",
+            "path": "InventSys\\Program.cs",
+            "snippet": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = true)\r\n    .AddEntityFrameworkStores\u003CApplicationDbContext\u003E();",
+            "protectedSnippet": "T:Microsoft.Extensions.DependencyInjection.IdentityServiceCollectionUIExtensions",
+            "label": "T:Microsoft.Extensions.DependencyInjection.IdentityServiceCollectionUIExtensions",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.UI",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "1574"
+            },
+            "line": 14,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "64f0ae5c-da3e-41eb-a4ee-89f48fa51791",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Identity.UI, 8.0.6. Add package reference to Microsoft.AspNetCore.Identity.UI, 8.0.6",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = true)\r\n    .AddEntityFrameworkStores\u003CApplicationDbContext\u003E();",
+              "protected": "M:Microsoft.Extensions.DependencyInjection.IdentityServiceCollectionUIExtensions.AddDefaultIdentity\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Microsoft.AspNetCore.Identity.IdentityOptions})"
+            },
+            "kind": "File",
+            "path": "InventSys\\Program.cs",
+            "snippet": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = true)\r\n    .AddEntityFrameworkStores\u003CApplicationDbContext\u003E();",
+            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.IdentityServiceCollectionUIExtensions.AddDefaultIdentity\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Microsoft.AspNetCore.Identity.IdentityOptions})",
+            "label": "M:Microsoft.Extensions.DependencyInjection.IdentityServiceCollectionUIExtensions.AddDefaultIdentity\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Microsoft.AspNetCore.Identity.IdentityOptions})",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.UI",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "1574"
+            },
+            "line": 14,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "35d9fa0d-6242-4a48-a4dc-94c05785b9e1",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6. Add package reference to Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = true)\r\n    .AddEntityFrameworkStores\u003CApplicationDbContext\u003E();",
+              "protected": "T:Microsoft.Extensions.DependencyInjection.IdentityEntityFrameworkBuilderExtensions"
+            },
+            "kind": "File",
+            "path": "InventSys\\Program.cs",
+            "snippet": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = true)\r\n    .AddEntityFrameworkStores\u003CApplicationDbContext\u003E();",
+            "protectedSnippet": "T:Microsoft.Extensions.DependencyInjection.IdentityEntityFrameworkBuilderExtensions",
+            "label": "T:Microsoft.Extensions.DependencyInjection.IdentityEntityFrameworkBuilderExtensions",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "1574"
+            },
+            "line": 14,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "4b0bb28e-d27b-4631-ae07-1a48eed3c2f5",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6. Add package reference to Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = true)\r\n    .AddEntityFrameworkStores\u003CApplicationDbContext\u003E();",
+              "protected": "M:Microsoft.Extensions.DependencyInjection.IdentityEntityFrameworkBuilderExtensions.AddEntityFrameworkStores\u0060\u00601(Microsoft.AspNetCore.Identity.IdentityBuilder)"
+            },
+            "kind": "File",
+            "path": "InventSys\\Program.cs",
+            "snippet": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = true)\r\n    .AddEntityFrameworkStores\u003CApplicationDbContext\u003E();",
+            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.IdentityEntityFrameworkBuilderExtensions.AddEntityFrameworkStores\u0060\u00601(Microsoft.AspNetCore.Identity.IdentityBuilder)",
+            "label": "M:Microsoft.Extensions.DependencyInjection.IdentityEntityFrameworkBuilderExtensions.AddEntityFrameworkStores\u0060\u00601(Microsoft.AspNetCore.Identity.IdentityBuilder)",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "1574"
+            },
+            "line": 14,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "a12db5e9-74b5-46a2-81c9-07d88fef6394",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore, 8.0.6. Add package reference to Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore, 8.0.6",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddDatabaseDeveloperPageExceptionFilter();",
+              "protected": "T:Microsoft.Extensions.DependencyInjection.DatabaseDeveloperPageExceptionFilterServiceExtensions"
+            },
+            "kind": "File",
+            "path": "InventSys\\Program.cs",
+            "snippet": "builder.Services.AddDatabaseDeveloperPageExceptionFilter();",
+            "protectedSnippet": "T:Microsoft.Extensions.DependencyInjection.DatabaseDeveloperPageExceptionFilterServiceExtensions",
+            "label": "T:Microsoft.Extensions.DependencyInjection.DatabaseDeveloperPageExceptionFilterServiceExtensions",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "1574"
+            },
+            "line": 12,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "8006eeac-b9fa-462f-85e0-7a4a28aff4ac",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore, 8.0.6. Add package reference to Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore, 8.0.6",
+          "projectPath": "InventSys\\InventSys.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddDatabaseDeveloperPageExceptionFilter();",
+              "protected": "M:Microsoft.Extensions.DependencyInjection.DatabaseDeveloperPageExceptionFilterServiceExtensions.AddDatabaseDeveloperPageExceptionFilter(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
+            },
+            "kind": "File",
+            "path": "InventSys\\Program.cs",
+            "snippet": "builder.Services.AddDatabaseDeveloperPageExceptionFilter();",
+            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.DatabaseDeveloperPageExceptionFilterServiceExtensions.AddDatabaseDeveloperPageExceptionFilter(Microsoft.Extensions.DependencyInjection.IServiceCollection)",
+            "label": "M:Microsoft.Extensions.DependencyInjection.DatabaseDeveloperPageExceptionFilterServiceExtensions.AddDatabaseDeveloperPageExceptionFilter(Microsoft.Extensions.DependencyInjection.IServiceCollection)",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "1574"
+            },
+            "line": 12,
+            "column": 0
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "InventSys.Modelos\\InventSys.Modelos.csproj",
+      "startingProject": true,
+      "issues": 1,
+      "storyPoints": 1,
+      "properties": {
+        "appName": "InventSys.Modelos",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net10.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 6,
+        "numberOfCodeFiles": 6,
+        "linesTotal": 140,
+        "linesOfCode": 140,
+        "totalApiScanned": 175,
+        "minLinesOfCodeToChange": 0,
+        "maxLinesOfCodeToChange": 0
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "9e657c10-d49e-40d0-8ef8-69c4079d05a2",
+          "ruleId": "Project.0002",
+          "projectPath": "InventSys.Modelos\\InventSys.Modelos.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Marco de destino actual: net10.0\nMarco de destino recomendado: net11.0",
+              "protected": "Marco de destino actual: net10.0\nMarco de destino recomendado: net11.0"
+            },
+            "kind": "File",
+            "path": "InventSys.Modelos\\InventSys.Modelos.csproj",
+            "snippet": "Marco de destino actual: net10.0\nMarco de destino recomendado: net11.0",
+            "protectedSnippet": "Marco de destino actual: net10.0\nMarco de destino recomendado: net11.0",
+            "properties": {
+              "CurrentTargetFramework": "net10.0",
+              "RecommendedTargetFramework": "net11.0"
+            }
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "InventSys.Utilerias\\InventSys.Utilerias.csproj",
+      "startingProject": true,
+      "issues": 1,
+      "storyPoints": 1,
+      "properties": {
+        "appName": "InventSys.Utilerias",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net10.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 2,
+        "numberOfCodeFiles": 2,
+        "linesTotal": 21,
+        "linesOfCode": 21,
+        "totalApiScanned": 2,
+        "minLinesOfCodeToChange": 0,
+        "maxLinesOfCodeToChange": 0
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "5b726fcf-f49c-4302-80cb-0d4ad554c0e1",
+          "ruleId": "Project.0002",
+          "projectPath": "InventSys.Utilerias\\InventSys.Utilerias.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Marco de destino actual: net10.0\nMarco de destino recomendado: net11.0",
+              "protected": "Marco de destino actual: net10.0\nMarco de destino recomendado: net11.0"
+            },
+            "kind": "File",
+            "path": "InventSys.Utilerias\\InventSys.Utilerias.csproj",
+            "snippet": "Marco de destino actual: net10.0\nMarco de destino recomendado: net11.0",
+            "protectedSnippet": "Marco de destino actual: net10.0\nMarco de destino recomendado: net11.0",
+            "properties": {
+              "CurrentTargetFramework": "net10.0",
+              "RecommendedTargetFramework": "net11.0"
+            }
+          }
+        }
+      ],
+      "features": []
+    }
+  ],
+  "rules": {
+    "Project.0002": {
+      "id": "Project.0002",
+      "isFeature": false,
+      "description": "El marco de destino del proyecto deben cambiarse al nuevo marco de destino que seleccion\u00F3 para esta actualizaci\u00F3n.\n\nDurante la actualizaci\u00F3n, el marco de destino se ajustar\u00E1 a la plataforma correspondiente cuando proceda. En algunos casos, el proyecto dar\u00EDa como resultado varios marcos de destino despu\u00E9s de la actualizaci\u00F3n si usara caracter\u00EDsticas que ahora tienen sus propias plataformas en marcos de .NET modernos (windows, iOS, Android, etc.).",
+      "label": "Es necesario cambiar el marco de destino del proyecto",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Informaci\u00F3n general sobre la portabilidad de .NET Framework a .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265227",
+          "isCustom": false
+        },
+        {
+          "title": "SDK de proyecto .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265226",
+          "isCustom": false
+        }
+      ]
+    },
+    "NuGet.0002": {
+      "id": "NuGet.0002",
+      "isFeature": false,
+      "description": "Se recomienda actualizar el paquete NuGet para la plataforma de destino seleccionada.\n\nSe recomienda que los paquetes .NET est\u00E1ndar tengan versiones que coincidan con la versi\u00F3n de .NET de destino del proyecto.\n\nTambi\u00E9n se sabe que otros paquetes funcionan mejor para las plataformas de destino seleccionadas.",
+      "label": "Se recomienda actualizar el paquete NuGet",
+      "severity": "Potential",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262530",
+          "isCustom": false
+        }
+      ]
+    },
+    "NuGet.0004": {
+      "id": "NuGet.0004",
+      "isFeature": false,
+      "description": "El paquete NuGet contiene vulnerabilidades de seguridad.\n\nEl paquete debe actualizarse a una versi\u00F3n m\u00E1s reciente que solucione vulnerabilidades de seguridad conocidas.",
+      "label": "El paquete NuGet contiene una vulnerabilidad de seguridad.",
+      "severity": "Optional",
+      "effort": 1
+    },
+    "Api.0002": {
+      "id": "Api.0002",
+      "isFeature": false,
+      "description": "La API es incompatible a nivel de origen para la versi\u00F3n de .NET seleccionada: requiere cambios en el c\u00F3digo para compilarse correctamente cuando se dirige a una nueva versi\u00F3n, como eliminar API obsoletas o cambiar las firmas de los m\u00E9todos.",
+      "label": "El origen no es compatible con la versi\u00F3n de .NET seleccionada",
+      "severity": "Potential",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Cambios importantes en .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262679",
+          "isCustom": false
+        }
+      ]
+    },
+    "NuGet.0005": {
+      "id": "NuGet.0005",
+      "isFeature": false,
+      "description": "El paquete NuGet est\u00E1 en desuso.\n\nVaya a su documentaci\u00F3n y compruebe si hay una gu\u00EDa para reemplazar la funcionalidad proporcionada por este paquete.",
+      "label": "El paquete NuGet est\u00E1 en desuso",
+      "severity": "Optional",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262531",
+          "isCustom": false
+        }
+      ]
+    },
+    "Api.0003": {
+      "id": "Api.0003",
+      "isFeature": false,
+      "description": "La API tiene un cambio de comportamiento en la versi\u00F3n de .NET seleccionada: el c\u00F3digo y los archivos binarios pueden comportarse de forma diferente en el runtime sin necesidad de recompilaci\u00F3n, pero el nuevo comportamiento podr\u00EDa no ser deseable y requerir actualizaciones.",
+      "label": "Cambio de comportamiento en la versi\u00F3n de .NET seleccionada",
+      "severity": "Potential",
+      "effort": 1
+    }
+  }
+}

@@ -44,5 +44,15 @@ namespace InventSys.Modelos.ViewModels
         public int? PadreId { get; set; }
         public virtual MdProducto Padre { get; set; }
 
+        // Propiedades para dropdown lists
+        [NotMapped]
+        public List<MdCategorias> Categorias { get; set; }
+
+        [NotMapped]
+        public List<MdAlmacen> Almacenes { get; set; }
+
+        [NotMapped]
+        public List<MdMarcas> Marcas { get; set; }
+
     }
 }

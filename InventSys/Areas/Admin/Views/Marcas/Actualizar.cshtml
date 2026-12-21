@@ -1,0 +1,86 @@
+﻿@model InventSys.Modelos.ViewModels.MdMarcas
+@{
+    var titulo = "Actualizar Marca";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Actualizar</h1>
+
+<form method="post">
+    <div style="padding-left:15%; padding-right:15%; padding-bottom:0.4rem">
+        <div class="row border-0">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        </div>
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="marca.Id" value="@Model.Id" />
+        @if(Model.Id != 0)
+        {
+            titulo = "Actualizar Marca";
+        }
+        <div class="col-12 border-bottom p-0">
+             <h3 class="text-primary">@titulo</h3>
+        </div>
+
+        <div class="row mb-2 mt-2">
+            <div class="form-group col-md-6">
+
+                <label asp-for="Marca" class="control-label"></label>
+                <input id="TB_marca" type="text" class="form-control" placeholder="Nombre de la marca" name="marca.Marca" data-val="true" data-val-maxlength="La máxima longitud debe ser de 60 caracteres" data-val-maxlength-max="60" data-val-required="El Nombre de la marca es requerido" maxlength="60" value="" />
+                <span asp-validation-for="Marca" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row mb-2 mt-2">
+            <div class="form-group col-md-6">
+
+                <label asp-for="Descrip" class="control-label">Descripción</label>
+                <input type="text" class="form-control" placeholder="Descripción de la marca" name="marca.Descrip" data-val="true" data-val-maxlength="La máxima longitud debe ser de 100 caracteres" data-val-maxlength-max="100" data-val-required="El nombre de la marca es necesario" maxlength="100" value="" />
+                <span asp-validation-for="Descrip" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row mb-2 mt-2">
+            <div class="form-group col-md-6">
+                <label asp-for="Estado" class="control-label">Estatus</label>
+                <select class="form-select" name="marca.Estado" data-val="true" data-val-required="El Estado es requerido">
+                    <option value="True">Activo</option>
+                    <option value="False">Inactivo</option>
+                </select>
+                <span asp-validation-for="Estado" class="text-danger"></span>
+            </div>
+        </div>
+        <br />
+        @if(Model.Id != 0)
+        {
+            <partial name="_BarraBotones_Act_Regresar" model="Model.Id" />
+        }
+        else
+        {
+            <partial name="_BarraBotones_Crear_Regresar" />
+        }
+    </div>
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $("#TB_marca").on("change", function () {validarMarca();});
+
+       
+        function validarMarca() {
+
+            var url = '@Url.Content("~/Admin/Marcas/ValidarMarca")';   
+               
+            var $id = "#id";
+            var $nombre = "#TB_marca";
+            $.getJSON(url, { id: $($id).val(), marca: $($nombre).val() }, function (data) {
+                $.each(data, function (key, value) {
+                    if (value) {
+                        var nom = $($nombre);
+                        swal("Error", "El nombre ya existe","error");
+                        nom.val("");
+                    }
+                });
+            });
+         }
+    </script>
+}

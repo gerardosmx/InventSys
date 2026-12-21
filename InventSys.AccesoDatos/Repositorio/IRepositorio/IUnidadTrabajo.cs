@@ -10,6 +10,8 @@ namespace InventSys.AccesoDatos.Repositorio.IRepositorio
     {
         IAlmacen Almacen { get; }
         ICategorias Categorias { get; }
+        IMarcas Marcas { get; }
+        IProductos Productos { get; }
         Task Guardar();
     }
 }

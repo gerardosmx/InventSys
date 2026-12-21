@@ -11,10 +11,15 @@
         <div class="row border-0">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
         </div>
+        @Html.AntiForgeryToken()
         @if(Model.Id != 0)
         {
             titulo = "Actualizar Categoría";
-            <input type="hidden" asp-for="Id" id="id" />
+            <input type="hidden" name="categoria.Id" value="@Model.Id" id="id" />
+        }
+        else
+        {
+            <input type="hidden" name="categoria.Id" value="0" id="id" />
         }
         <div class="col-12 border-bottom p-0">
              <h3 class="text-primary">@titulo</h3>
@@ -22,9 +27,9 @@
 
         <div class="row mb-2 mt-2">
             <div class="form-group col-md-6">
-                
+
                 <label asp-for="Nombre" class="control-label"></label>
-                <input id="TB_nombre" type="text" asp-for="Nombre" class="form-control" placeholder="Nombre de la categoría" />
+                <input id="TB_nombre" type="text" class="form-control" placeholder="Nombre de la categoría" name="categoria.Nombre" data-val="true" data-val-maxlength="La máxima longitud debe ser de 60 caracteres" data-val-maxlength-max="60" data-val-required="El Nombre de la categoría es requerido" maxlength="60" value="" />
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
         </div>
@@ -33,7 +38,7 @@
             <div class="form-group col-md-6">
 
                 <label asp-for="Descrip" class="control-label">Descripción</label>
-                <input type="text" asp-for="Descrip" class="form-control" placeholder="Descripción de la categoría" />
+                <input type="text" class="form-control" placeholder="Descripción de la categoría" name="categoria.Descrip" data-val="true" data-val-maxlength="La máxima longitud debe ser de 100 caracteres" data-val-maxlength-max="100" data-val-required="El nombre de la categoría es necesario" maxlength="100" value="" />
                 <span asp-validation-for="Descrip" class="text-danger"></span>
             </div>
         </div>
@@ -41,7 +46,7 @@
             <div class="form-group col-md-6">
 
                 <label asp-for="Estado" class="control-label">Estatus</label>
-                <select asp-for="Estado" class="form-select">
+                <select class="form-select" name="categoria.Estado" data-val="true" data-val-required="El Estado es requerido">
                     <option value="true">Activo</option>
                     <option value="false">Inactivo</option>
                 </select>

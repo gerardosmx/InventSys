@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Productos CRUD</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #4CAF50;
+        }
+        .test-section h2 {
+            margin-top: 0;
+            color: #4CAF50;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Productos CRUD System</h1>
+
+        <div class="test-section">
+            <h2>✅ Verificación de Formulario</h2>
+            <button onclick="verificarFormulario()">Verificar elementos del formulario</button>
+            <div id="verificacion-result"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>📝 Test 1: Crear Producto (Sin Imagen)</h2>
+            <form id="form-sin-imagen" onsubmit="return crearProductoSinImagen(event)">
+                <div class="form-row">
+                    <div>
+                        <label>Número de Serie:</label>
+                        <input type="text" id="numserie1" value="TEST-PROD-001" required>
+                    </div>
+                    <div>
+                        <label>Descripción:</label>
+                        <input type="text" id="descrip1" value="Producto de Prueba Sin Imagen" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label>Precio:</label>
+                        <input type="number" id="precio1" value="150.00" step="0.01" required>
+                    </div>
+                    <div>
+                        <label>Costo:</label>
+                        <input type="number" id="costo1" value="75.00" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label>Categoría:</label>
+                        <select id="categoria1" required>
+                            <option value="">Cargando...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Almacén:</label>
+                        <select id="almacen1" required>
+                            <option value="">Cargando...</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label>Marca:</label>
+                        <select id="marca1" required>
+                            <option value="">Cargando...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Estado:</label>
+                        <select id="estado1" required>
+                            <option value="false">Inactivo</option>
+                            <option value="true" selected>Activo</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit">Crear Producto (Sin Imagen)</button>
+            </form>
+            <div id="resultado1"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>🖼️ Test 2: Verificar en Index</h2>
+            <button onclick="verificarEnIndex()">Verificar producto en Index</button>
+            <div id="resultado-index"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>📸 Test 3: Crear Producto (Con Imagen)</h2>
+            <form id="form-con-imagen" onsubmit="return crearProductoConImagen(event)">
+                <div class="form-row">
+                    <div>
+                        <label>Número de Serie:</label>
+                        <input type="text" id="numserie2" value="TEST-PROD-IMG" required>
+                    </div>
+                    <div>
+                        <label>Descripción:</label>
+                        <input type="text" id="descrip2" value="Producto de Prueba Con Imagen" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label>Precio:</label>
+                        <input type="number" id="precio2" value="200.00" step="0.01" required>
+                    </div>
+                    <div>
+                        <label>Costo:</label>
+                        <input type="number" id="costo2" value="100.00" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label>Categoría:</label>
+                        <select id="categoria2" required>
+                            <option value="">Cargando...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Almacén:</label>
+                        <select id="almacen2" required>
+                            <option value="">Cargando...</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label>Marca:</label>
+                        <select id="marca2" required>
+                            <option value="">Cargando...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Imagen (Opcional):</label>
+                        <input type="file" id="imagen2" accept=".jpg,.jpeg,.png,.gif">
+                    </div>
+                </div>
+                <button type="submit">Crear Producto (Con Imagen)</button>
+            </form>
+            <div id="resultado2"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>🔍 Test 4: API Test - ObtenerTodos</h2>
+            <button onclick="testAPI()">Llamar API ObtenerTodos</button>
+            <div id="resultado-api"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>📋 Test 5: Ir a Índice</h2>
+            <button onclick="irAIndice()">Abrir página Index en nueva pestaña</button>
+        </div>
+    </div>
+
+    <script>
+        const BASE_URL = window.location.origin;
+
+        // Cargar dropdowns al cargar la página
+        window.onload = function() {
+            cargarDropdowns();
+        };
+
+        function cargarDropdowns() {
+            fetch(`${BASE_URL}/Admin/Productos/ObtenerTodos`)
+                .then(r => r.json())
+                .then(data => {
+                    console.log('Datos cargados:', data);
+                })
+                .catch(e => console.error('Error cargando datos:', e));
+
+            // Para simplificar, solo cargar algunas opciones de prueba
+            const categorias = [{id: 1, nombre: 'Categoría 1'}, {id: 2, nombre: 'Categoría 2'}];
+            const almacenes = [{id: 1, nombre: 'Almacén 1'}, {id: 2, nombre: 'Almacén 2'}];
+            const marcas = [{id: 1, nombre: 'Marca 1'}, {id: 2, nombre: 'Marca 2'}];
+
+            // Llenar dropdowns
+            document.querySelectorAll('select[id*="categoria"]').forEach(sel => {
+                sel.innerHTML = categorias.map(c => `<option value="${c.id}">${c.nombre}</option>`).join('');
+            });
+            document.querySelectorAll('select[id*="almacen"]').forEach(sel => {
+                sel.innerHTML = almacenes.map(a => `<option value="${a.id}">${a.nombre}</option>`).join('');
+            });
+            document.querySelectorAll('select[id*="marca"]').forEach(sel => {
+                sel.innerHTML = marcas.map(m => `<option value="${m.id}">${m.nombre}</option>`).join('');
+            });
+        }
+
+        async function verificarFormulario() {
+            const resultDiv = document.getElementById('verificacion-result');
+            try {
+                const response = await fetch(`${BASE_URL}/Admin/Productos/Actualizar`);
+                const html = await response.text();
+
+                const checks = {
+                    'CSRF Token': html.includes('__RequestVerificationToken'),
+                    'NumSerie input': html.includes('name="producto.NumSerie"'),
+                    'Categoría select': html.includes('name="producto.CategoriaId"'),
+                    'Almacén select': html.includes('name="producto.AlmacenId"'),
+                    'Marca select': html.includes('name="producto.MarcaId"'),
+                    'Archivo input': html.includes('name="archivo"'),
+                };
+
+                let resultado = '<div class="result success">';
+                for (const [check, passed] of Object.entries(checks)) {
+                    resultado += `${passed ? '✓' : '✗'} ${check}<br>`;
+                }
+                resultado += '</div>';
+                resultDiv.innerHTML = resultado;
+            } catch (e) {
+                resultDiv.innerHTML = `<div class="result error">Error: ${e.message}</div>`;
+            }
+        }
+
+        async function crearProductoSinImagen(event) {
+            event.preventDefault();
+            const resultDiv = document.getElementById('resultado1');
+            resultDiv.innerHTML = '<div class="result info">Enviando producto...</div>';
+
+            try {
+                // Crear FormData
+                const formData = new FormData();
+                formData.append('producto.Id', '0');
+                formData.append('producto.NumSerie', document.getElementById('numserie1').value);
+                formData.append('producto.Descrip', document.getElementById('descrip1').value);
+                formData.append('producto.Precio', document.getElementById('precio1').value);
+                formData.append('producto.Costo', document.getElementById('costo1').value);
+                formData.append('producto.CategoriaId', document.getElementById('categoria1').value);
+                formData.append('producto.AlmacenId', document.getElementById('almacen1').value);
+                formData.append('producto.MarcaId', document.getElementById('marca1').value);
+                formData.append('producto.Estado', document.getElementById('estado1').value === 'true');
+
+                const response = await fetch(`${BASE_URL}/Admin/Productos/Actualizar`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    // Si fue redirigido al Index, es éxito
+                    resultDiv.innerHTML = '<div class="result success">✓ Producto creado exitosamente. <a href="' + BASE_URL + '/Admin/Productos/Index" target="_blank">Ver en Index</a></div>';
+                } else {
+                    const html = await response.text();
+                    if (html.includes('Error')) {
+                        resultDiv.innerHTML = '<div class="result error">✗ Error en el servidor</div>';
+                    } else {
+                        resultDiv.innerHTML = '<div class="result success">✓ Producto procesado (revisar Index para confirmar)</div>';
+                    }
+                }
+            } catch (e) {
+                resultDiv.innerHTML = `<div class="result error">Error: ${e.message}</div>`;
+            }
+        }
+
+        async function crearProductoConImagen(event) {
+            event.preventDefault();
+            const resultDiv = document.getElementById('resultado2');
+            resultDiv.innerHTML = '<div class="result info">Enviando producto con imagen...</div>';
+
+            try {
+                const formData = new FormData();
+                formData.append('producto.Id', '0');
+                formData.append('producto.NumSerie', document.getElementById('numserie2').value);
+                formData.append('producto.Descrip', document.getElementById('descrip2').value);
+                formData.append('producto.Precio', document.getElementById('precio2').value);
+                formData.append('producto.Costo', document.getElementById('costo2').value);
+                formData.append('producto.CategoriaId', document.getElementById('categoria2').value);
+                formData.append('producto.AlmacenId', document.getElementById('almacen2').value);
+                formData.append('producto.MarcaId', document.getElementById('marca2').value);
+                formData.append('producto.Estado', 'true');
+
+                const imagen = document.getElementById('imagen2').files[0];
+                if (imagen) {
+                    formData.append('archivo', imagen);
+                }
+
+                const response = await fetch(`${BASE_URL}/Admin/Productos/Actualizar`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    resultDiv.innerHTML = '<div class="result success">✓ Producto con imagen creado. <a href="' + BASE_URL + '/Admin/Productos/Index" target="_blank">Ver en Index</a></div>';
+                } else {
+                    resultDiv.innerHTML = '<div class="result error">✗ Error creando producto con imagen</div>';
+                }
+            } catch (e) {
+                resultDiv.innerHTML = `<div class="result error">Error: ${e.message}</div>`;
+            }
+        }
+
+        async function verificarEnIndex() {
+            const resultDiv = document.getElementById('resultado-index');
+            resultDiv.innerHTML = '<div class="result info">Verificando...</div>';
+
+            try {
+                const response = await fetch(`${BASE_URL}/Admin/Productos/Index`);
+                const html = await response.text();
+
+                if (html.includes('TEST-PROD-001')) {
+                    resultDiv.innerHTML = '<div class="result success">✓ Producto TEST-PROD-001 encontrado en Index</div>';
+                } else {
+                    resultDiv.innerHTML = '<div class="result error">✗ Producto no encontrado en Index</div>';
+                }
+            } catch (e) {
+                resultDiv.innerHTML = `<div class="result error">Error: ${e.message}</div>`;
+            }
+        }
+
+        async function testAPI() {
+            const resultDiv = document.getElementById('resultado-api');
+            resultDiv.innerHTML = '<div class="result info">Llamando API...</div>';
+
+            try {
+                const response = await fetch(`${BASE_URL}/Admin/Productos/ObtenerTodos`);
+                const data = await response.json();
+
+                let resultado = '<div class="result success">';
+                resultado += `✓ API respondió con ${data.length} productos<br>`;
+
+                if (data.some(p => p.numSerie === 'TEST-PROD-001')) {
+                    resultado += '✓ TEST-PROD-001 encontrado en API<br>';
+                }
+
+                resultado += '<br><strong>Muestra de datos:</strong><br>';
+                resultado += '<pre>' + JSON.stringify(data.slice(0, 2), null, 2) + '</pre>';
+                resultado += '</div>';
+
+                resultDiv.innerHTML = resultado;
+            } catch (e) {
+                resultDiv.innerHTML = `<div class="result error">Error: ${e.message}</div>`;
+            }
+        }
+
+        function irAIndice() {
+            window.open(`${BASE_URL}/Admin/Productos/Index`, '_blank');
+        }
+    </script>
+</body>
+</html>

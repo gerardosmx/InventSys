@@ -1,0 +1,241 @@
+@using InventSys.Modelos.ViewModels
+@model InventSys.Modelos.ViewModels.MdProducto
+@{
+    var titulo = "Crear Producto";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Actualizar</h1>
+
+<form method="post" enctype="multipart/form-data">
+    <div style="padding-left:15%; padding-right:15%; padding-bottom:0.4rem">
+        <div class="row border-0">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        </div>
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="producto.Id" value="@Model.Id" />
+        @if(Model.Id != 0)
+        {
+            titulo = "Actualizar Producto";
+        }
+        <div class="col-12 border-bottom p-0">
+            <h3 class="text-primary">@titulo</h3>
+        </div>
+
+        <!-- Serie -->
+        <div class="row mb-2 mt-2">
+            <div class="form-group col-md-6">
+                <label asp-for="NumSerie" class="control-label">Número de Serie</label>
+                <input id="TB_numserie" type="text" class="form-control" placeholder="Número de serie" name="producto.NumSerie" data-val="true" data-val-required="El Número de serie es requerido" maxlength="60" value="@Model.NumSerie" />
+                <span asp-validation-for="NumSerie" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Descripción -->
+        <div class="row mb-2 mt-2">
+            <div class="form-group col-md-6">
+                <label asp-for="Descrip" class="control-label">Descripción</label>
+                <input type="text" class="form-control" placeholder="Descripción del producto" name="producto.Descrip" data-val="true" data-val-required="La descripción es requerida" maxlength="100" value="@Model.Descrip" />
+                <span asp-validation-for="Descrip" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Precio y Costo -->
+        <div class="row mb-2 mt-2">
+            <div class="form-group col-md-3">
+                <label asp-for="Precio" class="control-label">Precio</label>
+                <input type="number" class="form-control" placeholder="Precio" name="producto.Precio" data-val="true" data-val-required="El Precio es requerido" step="0.01" value="@Model.Precio" />
+                <span asp-validation-for="Precio" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-3">
+                <label asp-for="Costo" class="control-label">Costo</label>
+                <input type="number" class="form-control" placeholder="Costo" name="producto.Costo" data-val="true" data-val-required="El Costo es requerido" step="0.01" value="@Model.Costo" />
+                <span asp-validation-for="Costo" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Categoría, Almacén, Marca -->
+        <div class="row mb-2 mt-2">
+            <div class="form-group col-md-4">
+                <label asp-for="CategoriaId" class="control-label">Categoría</label>
+                <select name="producto.CategoriaId" id="TB_categoria" class="form-select" data-val="true" data-val-required="La categoría es requerida">
+                    <option value="">-- Seleccione --</option>
+                    @if (Model?.Categorias != null)
+                    {
+                        @foreach (var cat in Model.Categorias)
+                        {
+                            @if (Model.CategoriaId == cat.Id)
+                            {
+                                <option value="@cat.Id" selected>@cat.Nombre</option>
+                            }
+                            else
+                            {
+                                <option value="@cat.Id">@cat.Nombre</option>
+                            }
+                        }
+                    }
+                </select>
+                <span asp-validation-for="CategoriaId" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-4">
+                <label asp-for="AlmacenId" class="control-label">Almacén</label>
+                <select name="producto.AlmacenId" id="TB_almacen" class="form-select" data-val="true" data-val-required="El almacén es requerido">
+                    <option value="">-- Seleccione --</option>
+                    @if (Model?.Almacenes != null)
+                    {
+                        @foreach (var alm in Model.Almacenes)
+                        {
+                            @if (Model.AlmacenId == alm.Id)
+                            {
+                                <option value="@alm.Id" selected>@alm.Nombre</option>
+                            }
+                            else
+                            {
+                                <option value="@alm.Id">@alm.Nombre</option>
+                            }
+                        }
+                    }
+                </select>
+                <span asp-validation-for="AlmacenId" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-4">
+                <label asp-for="MarcaId" class="control-label">Marca</label>
+                <select name="producto.MarcaId" id="TB_marca" class="form-select" data-val="true" data-val-required="La marca es requerida">
+                    <option value="">-- Seleccione --</option>
+                    @if (Model?.Marcas != null)
+                    {
+                        @foreach (var marc in Model.Marcas)
+                        {
+                            @if (Model.MarcaId == marc.Id)
+                            {
+                                <option value="@marc.Id" selected>@marc.Marca</option>
+                            }
+                            else
+                            {
+                                <option value="@marc.Id">@marc.Marca</option>
+                            }
+                        }
+                    }
+                </select>
+                <span asp-validation-for="MarcaId" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Imagen -->
+        <div class="row mb-2 mt-2">
+            <div class="form-group col-md-6">
+                <label for="archivo" class="control-label">Imagen del Producto</label>
+                <input type="file" id="archivo" class="form-control" name="archivo" accept=".jpg,.jpeg,.png,.gif" onchange="previewImage(this)" />
+                <small class="form-text text-muted">Formatos permitidos: JPG, PNG, GIF (Máx: 5MB)</small>
+                <span class="text-danger" id="errorImagen"></span>
+            </div>
+        </div>
+
+        <!-- Preview Imagen -->
+        @if (!string.IsNullOrEmpty(Model.ImagenUrl))
+        {
+            <div class="row mb-2 mt-2">
+                <div class="form-group col-md-6">
+                    <label>Imagen Actual</label>
+                    <div>
+                        <img src="@Model.ImagenUrl" alt="Producto" style="max-height: 200px; max-width: 200px;" class="img-fluid" />
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="row mb-2 mt-2" id="previewContainer" style="display:none;">
+            <div class="form-group col-md-6">
+                <label>Vista Previa</label>
+                <div>
+                    <img id="previewImg" style="max-height: 200px; max-width: 200px;" class="img-fluid" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Estado -->
+        <div class="row mb-2 mt-2">
+            <div class="form-group col-md-6">
+                <label asp-for="Estado" class="control-label">Estatus</label>
+                <select class="form-select" name="producto.Estado" data-val="true" data-val-required="El Estado es requerido">
+                    <option value="True" selected="@(Model.Estado ? "selected" : "")">Activo</option>
+                    <option value="False" selected="@(!Model.Estado ? "selected" : "")">Inactivo</option>
+                </select>
+                <span asp-validation-for="Estado" class="text-danger"></span>
+            </div>
+        </div>
+
+        <br />
+        @if(Model.Id != 0)
+        {
+            <partial name="_BarraBotones_Act_Regresar" model="Model.Id" />
+        }
+        else
+        {
+            <partial name="_BarraBotones_Crear_Regresar" />
+        }
+    </div>
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script type="text/javascript">
+        // Deshabilitar la verificación de TypeScript para scripts inline
+        /// <reference path="/js/lib.d.ts" />
+
+        document.getElementById("TB_numserie")?.addEventListener("change", validarProducto);
+
+        function validarProducto() {
+            var url = '@Url.Content("~/Admin/Productos/ValidarProducto")';
+            var id = document.querySelector("input[name='producto.Id']")?.value || "0";
+            var numserie = document.getElementById("TB_numserie")?.value || "";
+
+            if (!numserie) return;
+
+            fetch(url + "?id=" + id + "&numserie=" + encodeURIComponent(numserie))
+                .then(r => r.json())
+                .then(data => {
+                    if (data.data === true) {
+                        swal("Error", "El número de serie ya existe", "error");
+                        document.getElementById("TB_numserie").value = "";
+                    }
+                });
+        }
+
+        function previewImage(input) {
+            var errorSpan = document.getElementById('errorImagen');
+            if (errorSpan) {
+                errorSpan.textContent = '';
+            }
+
+            if (input.files && input.files[0]) {
+                var file = input.files[0];
+                var maxSize = 5 * 1024 * 1024;
+
+                if (file.size > maxSize) {
+                    if (errorSpan) errorSpan.textContent = 'El archivo no debe superar 5MB';
+                    input.value = '';
+                    return;
+                }
+
+                var validExtensions = ['image/jpeg', 'image/png', 'image/gif'];
+                if (!validExtensions.includes(file.type)) {
+                    if (errorSpan) errorSpan.textContent = 'Solo se permiten imágenes (JPG, PNG, GIF)';
+                    input.value = '';
+                    return;
+                }
+
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    var previewImg = document.getElementById('previewImg');
+                    var container = document.getElementById('previewContainer');
+                    if (previewImg && e.target && e.target.result) {
+                        previewImg.src = e.target.result;
+                        if (container) container.style.display = 'block';
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+}
